@@ -21,7 +21,7 @@ export function ArchivedCourses({ profile, accessToken, onCourseClick }: Archive
   const [deleteTarget, setDeleteTarget] = useState<Course | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
-  // Redirect non-admins (belt-and-suspenders — Sidebar already hides this tab)
+  // Redirect non-admins if not authorized to view this page
   if (profile.role !== 'admin') {
     return (
       <div className="p-6">
@@ -30,6 +30,7 @@ export function ArchivedCourses({ profile, accessToken, onCourseClick }: Archive
     );
   }
 
+  // Fetch archived courses
   const fetchArchived = useCallback(async () => {
     setError(null);
     try {
@@ -43,7 +44,7 @@ export function ArchivedCourses({ profile, accessToken, onCourseClick }: Archive
   }, [accessToken]);
 
   useEffect(() => { fetchArchived(); }, [fetchArchived]);
-
+  
   const handleRestore = async () => {
     if (!restoreTarget) return;
     setActionLoading(restoreTarget.id);

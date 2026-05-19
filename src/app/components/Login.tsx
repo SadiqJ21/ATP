@@ -24,6 +24,7 @@ export function Login({ onLogin }: LoginProps) {
   const [resetError, setResetError] = useState('');
   const [resetLoading, setResetLoading] = useState(false);
 
+  // Handle login form submission
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -38,6 +39,7 @@ export function Login({ onLogin }: LoginProps) {
     }
   };
 
+  // Handle password reset
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
     setResetError('');

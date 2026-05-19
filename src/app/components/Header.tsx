@@ -26,6 +26,8 @@ export function Header({
   const tokenRef = useRef(accessToken);
   tokenRef.current = accessToken;
 
+
+  // Fetch unread notifications count
   const fetchUnread = useCallback(async () => {
     try {
       const data = await notificationsApi.list(tokenRef.current);

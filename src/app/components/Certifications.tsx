@@ -9,8 +9,6 @@ interface CertificationsProps {
   accessToken: string;
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
 type ExpiryInfo = {
   status: 'active' | 'expiring' | 'expired';
   label: string;
@@ -59,11 +57,7 @@ function getExpiryInfo(expiryDate: string): ExpiryInfo {
   };
 }
 
-/**
- * Downloads a cross-origin file as a blob so the browser saves it
- * instead of opening it in a new tab.
- * Falls back to window.open if the fetch fails (e.g. CORS on the CDN).
- */
+
 async function downloadBlob(url: string, filename: string) {
   try {
     const res = await fetch(url);
@@ -76,15 +70,12 @@ async function downloadBlob(url: string, filename: string) {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    // Revoke after a short delay to allow the download to start
     setTimeout(() => URL.revokeObjectURL(objectUrl), 5000);
   } catch {
-    // Fallback: open in new tab — user can save manually
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
 
-// ─── Upload Certificate Dialog ────────────────────────────────────────────────
 
 type UploadStep = 'upload' | 'details' | 'submitting' | 'success';
 
@@ -117,15 +108,12 @@ function UploadCertificateDialog({ isOpen, onClose, onSuccess, accessToken }: Up
     onClose();
   };
 
-  // Step 1: Handle file selection and auto-upload
   const handleFileSelect = async (selectedFile: File) => {
-    // Validate file type
     if (selectedFile.type !== 'application/pdf') {
       setError('Only PDF files are accepted');
       return;
     }
     
-    // Validate file size (10MB limit)
     if (selectedFile.size > 10 * 1024 * 1024) {
       setError('File size must be less than 10MB');
       return;
@@ -134,7 +122,6 @@ function UploadCertificateDialog({ isOpen, onClose, onSuccess, accessToken }: Up
     setFile(selectedFile);
     setError(null);
     
-    // Auto-upload the file
     setStep('submitting');
     try {
       const result = await certificationsApi.upload(selectedFile, accessToken);
@@ -147,9 +134,7 @@ function UploadCertificateDialog({ isOpen, onClose, onSuccess, accessToken }: Up
     }
   };
 
-  // Step 2: Submit certificate details
   const handleSubmit = async () => {
-    // Validate all fields
     if (!certificateName.trim()) {
       setError('Certificate name is required');
       return;
@@ -272,7 +257,6 @@ function UploadCertificateDialog({ isOpen, onClose, onSuccess, accessToken }: Up
                 onChange={(e) => {
                   const selectedFile = e.target.files?.[0];
                   if (selectedFile) handleFileSelect(selectedFile);
-                  // Reset input so the same file can be re-selected
                   e.target.value = '';
                 }}
               />

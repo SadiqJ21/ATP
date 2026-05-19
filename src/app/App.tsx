@@ -5,7 +5,7 @@ import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { CourseCatalog } from './components/CourseCatalog';
-import { ArchivedCourses } from './components/Archivedcourses';
+import { ArchivedCourses } from './components/ArchivedCourses';
 import { Enrollments } from './components/Enrollments';
 import { Certifications } from './components/Certifications';
 import { Profile } from './components/Profile';

@@ -540,7 +540,6 @@ export function CourseContent({ courseId, profile, accessToken, onBack }: Course
     try {
       const issuedDate = new Date();
       const expiryDate = new Date();
-      // Use the course-specific validity setting, not a hardcoded year
       const validityMonths = course.cert_validity_months ?? 12;
       expiryDate.setMonth(expiryDate.getMonth() + validityMonths);
 
